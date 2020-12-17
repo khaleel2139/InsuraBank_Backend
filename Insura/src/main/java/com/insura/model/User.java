@@ -5,8 +5,10 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Table;
 
-@Entity(name = "user")
+@Entity(name = "User")
+@Table(name = "user")
 public class User {
 
 	public User() {
@@ -19,7 +21,7 @@ public class User {
 	private String firstname;
 	@Column(name = "fld_lastname")
 	private String lastname;
-	@Column(name = "fld_email")
+	@Column(name = "fld_email", unique = true)
 	private String email;
 	@Column(name = "fld_password")
 	private String password;

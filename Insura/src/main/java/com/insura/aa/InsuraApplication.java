@@ -5,7 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.ComponentScan;
 
 @SpringBootApplication
-@ComponentScan(basePackages="com.insura")
+@ComponentScan(basePackages={"com.insura"})
 public class InsuraApplication {
 
 	public static void main(String[] args) {
