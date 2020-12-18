@@ -1,5 +1,8 @@
 package com.insura.model;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class Responce {
 
 	int statusCode;

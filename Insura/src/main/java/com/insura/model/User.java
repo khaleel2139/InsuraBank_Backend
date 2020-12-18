@@ -6,8 +6,12 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.validation.constraints.Pattern;
+import javax.validation.constraints.Size;
 
-@Entity(name = "User")
+import com.sun.istack.NotNull;
+
+@Entity
 @Table(name = "user")
 public class User {
 
@@ -17,6 +21,10 @@ public class User {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long id;
+
+	@NotNull
+	@Size(min = 5, message = "First name must be between 5 to 20 characters")
+	@Pattern(regexp = "", message = "First name should not contain any special characters")
 	@Column(name = "fld_firstname")
 	private String firstname;
 	@Column(name = "fld_lastname")
@@ -71,6 +79,5 @@ public class User {
 		return "User [id=" + id + ", firstname=" + firstname + ", lastname=" + lastname + ", email=" + email
 				+ ", password=" + password + "]";
 	}
-	
-	
+
 }
