@@ -2,12 +2,17 @@ package com.insura.service;
 
 import org.springframework.stereotype.Service;
 
+import com.insura.model.JwtRequest;
+import com.insura.model.Responce;
 import com.insura.model.User;
+import com.insura.model.UserDetails;
 
 @Service
 public interface UserService {
 	
 	
-	public String saveUser(User user);
+	public Responce saveUser(User user);
+	
+	public Responce authenticate(JwtRequest request);
 
 }

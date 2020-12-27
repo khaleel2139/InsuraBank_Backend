@@ -1,22 +1,115 @@
 package com.insura.serviceImpl;
 
+import java.util.Optional;
+
+import javax.persistence.EntityManager;
+import javax.persistence.Query;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.insura.config.JwtTokenUtil;
+import com.insura.model.JwtRequest;
+import com.insura.model.Responce;
 import com.insura.model.User;
+import com.insura.model.UserDetails;
 import com.insura.repos.UserRepository;
 import com.insura.service.UserService;
+
 
 @Service
 public class UserServiceImpl implements UserService{
 	
 	@Autowired
 	private UserRepository userRepository;
-
-	public String saveUser(User user) {
-			User userdata= userRepository.save(user);
-			if(!userdata.equals(null)) {
-				return "success";
-			} else return "fail";
+	
+	@Autowired
+	private EntityManager entityManager;
+	
+	@Autowired
+	private JwtTokenUtil jwtTokenUtil;
+	
+	@Autowired
+	UserDetails userDetails;
+	
+	@Autowired
+	Responce responce;
+	
+	@Autowired
+	PasswordEncoder passwordEncoder;
+	
+	@Autowired
+	AuthenticationManager authenticationManager;
+		
+	public Responce saveUser(User user) {
+			
+		User userExist = userRepository.findByEmail(user.getEmail());
+			Object message = null;
+			if(userExist == null) {
+				User userdata= userRepository.save(user);
+				System.out.println(userdata);
+					message = "User Created Successfully";
+					responce.setStatusCode(200);
+					responce.setError(false);
+					responce.setResult(message);
+					return responce;
+			} else {
+				message = "Email Already Exist";
+				responce.setStatusCode(400);
+				responce.setError(true);
+				responce.setResult(message);
+				return responce;
+			}
 		}
+
+	@Override
+	public Responce authenticate(JwtRequest request) {
+		Object message = null;
+		User user = userRepository.findByEmail(request.getUsername());
+		 try {
+	        if (user == null) {
+	        	message = "User Not Exist";
+	        	responce.setStatusCode(400);
+	        	responce.setError(true);
+	        	responce.setResult(message);
+	        	return responce;
+			} else if (!user.equals(null) && !passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+				message = "Invalid Credentials";
+				responce.setStatusCode(400);
+	        	responce.setError(true);
+	        	responce.setResult(message);
+				return responce;
+		} else if (!user.equals(null) && passwordEncoder.matches(request.getPassword(), user.getPassword())) {			
+			userDetails.setFirstname(user.getFirstname());
+			userDetails.setLastname(user.getLastname());
+			userDetails.setEmail(user.getEmail());
+			userDetails.setToken(jwtTokenUtil.generateToken(user));
+			responce.setStatusCode(200);
+        	responce.setError(false);
+        	responce.setResult(userDetails);
+			return responce;
+		} else {
+			message = "Internal Server Error";
+			responce.setStatusCode(500);
+        	responce.setError(true);
+        	responce.setResult(userDetails);
+			return responce;
+		}
+	    } catch (Exception e) {
+	    	message = "Internal Server Error";
+			responce.setStatusCode(500);
+        	responce.setError(true);
+        	responce.setResult(userDetails);
+        	System.out.println(responce);
+			return responce;
+	    }
+		
+	}
+
+	
 }

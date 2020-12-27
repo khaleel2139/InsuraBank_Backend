@@ -6,33 +6,44 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.validation.constraints.Email;
+import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 
 import com.sun.istack.NotNull;
 
-@Entity
-@Table(name = "user")
+@Entity(name = "User")
+@Table(name = "user_authentication_tbl")
 public class User {
 
 	public User() {
 	}
+	
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long id;
 
-	@NotNull
-	@Size(min = 5, message = "First name must be between 5 to 20 characters")
-	@Pattern(regexp = "", message = "First name should not contain any special characters")
+	@NotEmpty(message = "First name should not be empty")
+	@Size(min = 5, max = 20, message = "First name must be between 5 to 20 characters")
 	@Column(name = "fld_firstname")
 	private String firstname;
+	
+	@NotEmpty(message = "Last name should not be empty")
+	@Size(min = 5, max = 20, message = "Last name must be between 5 to 20 characters")
 	@Column(name = "fld_lastname")
 	private String lastname;
+	
+	@Email(message = "Please provide a valid email")
+	@Size(min = 6, max = 50,message = "Email must be between 6 to 50 characters only")
 	@Column(name = "fld_email", unique = true)
 	private String email;
+	
+	@Size(min = 8, message = "Password must be between 8 and 20 characters")
 	@Column(name = "fld_password")
 	private String password;
+	
 
 	public long getId() {
 		return id;
