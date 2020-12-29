@@ -8,6 +8,16 @@ public class Responce {
 	int statusCode;
 	boolean isError;
 	Object Result;
+	
+	public Responce() {
+		// TODO Auto-generated constructor stub
+	}
+
+	public Responce(int statusCode, boolean isError, Object result) {
+		this.statusCode = statusCode;
+		this.isError = isError;
+		Result = result;
+	}
 
 	public int getStatusCode() {
 		return statusCode;

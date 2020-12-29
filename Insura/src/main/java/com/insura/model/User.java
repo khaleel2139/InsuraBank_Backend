@@ -44,9 +44,32 @@ public class User {
 	@Column(name = "fld_password")
 	private String password;
 	
+	@Column(name = "fld_uuid")
+	private String uuid;
+	
+	public String getToken() {
+		return token;
+	}
+
+	public void setToken(String token) {
+		this.token = token;
+	}
+
+
+	@Column(name = "fld_token")
+	private String token;
+	
 
 	public long getId() {
 		return id;
+	}
+
+	public String getUuid() {
+		return uuid;
+	}
+
+	public void setUuid(String uuid) {
+		this.uuid = uuid;
 	}
 
 	public void setId(long id) {
@@ -88,7 +111,7 @@ public class User {
 	@Override
 	public String toString() {
 		return "User [id=" + id + ", firstname=" + firstname + ", lastname=" + lastname + ", email=" + email
-				+ ", password=" + password + "]";
+				+ ", password=" + password + ", uuid=" + uuid + ", token=" + token + "]";
 	}
 
 }

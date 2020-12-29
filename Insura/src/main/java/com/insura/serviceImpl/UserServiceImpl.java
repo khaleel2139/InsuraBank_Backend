@@ -1,16 +1,7 @@
 package com.insura.serviceImpl;
 
-import java.util.Optional;
-
-import javax.persistence.EntityManager;
-import javax.persistence.Query;
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -22,6 +13,7 @@ import com.insura.model.UserDetails;
 import com.insura.repos.UserRepository;
 import com.insura.service.EmailService;
 import com.insura.service.UserService;
+import com.insura.util.UUIDGenerator;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -30,16 +22,10 @@ public class UserServiceImpl implements UserService {
 	private UserRepository userRepository;
 
 	@Autowired
-	private EntityManager entityManager;
-
-	@Autowired
 	private JwtTokenUtil jwtTokenUtil;
 
 	@Autowired
 	UserDetails userDetails;
-
-	@Autowired
-	Responce responce;
 
 	@Autowired
 	PasswordEncoder passwordEncoder;
@@ -54,78 +40,53 @@ public class UserServiceImpl implements UserService {
 
 		try {
 			User userExist = userRepository.findByEmail(user.getEmail());
-			Object message = null;
 			if (userExist == null) {
+				String uuid = UUIDGenerator.gernerateUid().toString();
+				user.setUuid(uuid);
 				User userdata = userRepository.save(user);
-				message = "User Created Successfully";
-				SimpleMailMessage mailMessage = new SimpleMailMessage();
-				mailMessage.setTo(user.getEmail());
-				mailMessage.setSubject("Complete Registration!");
-				mailMessage.setFrom("khaleelqa2015@gmail.com");
-				mailMessage.setText("To confirm your account, please click here : ");
-				emailService.sendEmail(mailMessage);
-				responce.setStatusCode(200);
-				responce.setError(false);
-				responce.setResult(message);
-				return responce;
+				String btnURL = "http://localhost:4200/ConfirmAccount/id="+uuid;
+				emailService.sendMailWithInlineResources(user.getEmail(), "Insura- Complete Your Registration",
+						"<div style='font-family:Roboto,sans-serif'><div style='padding-left:30px;padding-right:30px;margin-top:20px'><div style='padding-left:30px;padding-right:30px;border:1px solid black;border-radius:15px'><h4 style='font-size:30px;font-weight:100;color:#16498f;margin-bottom:1rem'>Complete Your Registration</h4><h5 style='color:#4f4f4f;font-size:20px;font-weight:bold;margin-bottom:1rem;margin-top:1.6rem'>Hi "+userdata.getFirstname()+" "+ userdata.getLastname()+",</h5><p style='color:#828282;font-size:16px;font-weight:500;'>Thanks For Signup with Insura, You have one step left to complete your Registration </p><p style='color:#828282;font-size:16px;font-weight:500'>ClickHere to Complete your Registration</p><div style='padding-top:25px;padding-bottom:15px;'><a href='" + btnURL + "' type='submit' target='_blank' style='text-decoration:none;cursor:pointer;color:#fff;background-color:#0EB79F;padding:15px 23px 15px 23px;border:1px solid #0EB79F;font-weight:bold;font-size:15px;border-radius:3px;'>Complete</a></div><p style='color:#828282;font-size:16px;font-weight:500;margin-top:1.5rem;margin-bottom:1.2rem'>Please do not reply to this email.</p><p style='color:#828282;font-size:16px;font-weight:500;margin-bottom:0.2rem;margin-top:0.2rem'>Insura tech.</p></div></div></div>");
+				return new Responce(200, false, "User Created Successfully");
 			} else {
-				message = "Email Already Exist";
-				responce.setStatusCode(400);
-				responce.setError(true);
-				responce.setResult(message);
-				return responce;
+				return new Responce(400, true, "Email Already Exist");
 			}
 
 		} catch (Exception e) {
-			responce.setStatusCode(500);
-			responce.setError(true);
-			responce.setResult("Internal Server Error");
-			return responce;
+			return new Responce(500, true, "Internal Server Error");
 		}
 	}
 
 	@Override
 	public Responce authenticate(JwtRequest request) {
-		Object message = null;
 		User user = userRepository.findByEmail(request.getUsername());
 		try {
 			if (user == null) {
-				message = "User Not Exist";
-				responce.setStatusCode(400);
-				responce.setError(true);
-				responce.setResult(message);
-				return responce;
+				return new Responce(400, true, "User Not Exist");
 			} else if (!user.equals(null) && !passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-				message = "Invalid Credentials";
-				responce.setStatusCode(400);
-				responce.setError(true);
-				responce.setResult(message);
-				return responce;
+				return new Responce(400, true, "Invalid Credentials");
 			} else if (!user.equals(null) && passwordEncoder.matches(request.getPassword(), user.getPassword())) {
 				userDetails.setFirstname(user.getFirstname());
 				userDetails.setLastname(user.getLastname());
 				userDetails.setEmail(user.getEmail());
-				userDetails.setToken(jwtTokenUtil.generateToken(user));
-				responce.setStatusCode(200);
-				responce.setError(false);
-				responce.setResult(userDetails);
-				return responce;
+				String token = jwtTokenUtil.generateToken(user);
+				userDetails.setToken(token);
+				user.setToken(token);
+				return new Responce(200, false, userDetails);
 			} else {
-				message = "Internal Server Error";
-				responce.setStatusCode(500);
-				responce.setError(true);
-				responce.setResult(userDetails);
-				return responce;
+				return new Responce(500, true, "Internal Server Error");
 			}
 		} catch (Exception e) {
-			message = "Internal Server Error";
-			responce.setStatusCode(500);
-			responce.setError(true);
-			responce.setResult(userDetails);
-			System.out.println(responce);
-			return responce;
+			return new Responce(500, true, "Internal Server Error");
 		}
 
+	}
+
+	
+	@Override
+	public Responce confirmUser() {
+		
+		return null;
 	}
 
 }

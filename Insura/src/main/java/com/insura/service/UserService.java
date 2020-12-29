@@ -14,5 +14,7 @@ public interface UserService {
 	public Responce saveUser(User user);
 	
 	public Responce authenticate(JwtRequest request);
+	
+	public Responce confirmUser();
 
 }
