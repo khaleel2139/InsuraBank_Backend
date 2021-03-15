@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+import io.jsonwebtoken.ExpiredJwtException;
+
 @ControllerAdvice
 public class CustomizedResponceEntityExceptionHandler {
 	
@@ -31,6 +33,12 @@ public class CustomizedResponceEntityExceptionHandler {
 	@ExceptionHandler(UsernameNotFoundException.class)
     public ResponseEntity handleUserNotFoundException(UsernameNotFoundException exception) {
 		ErrorDetails errorDetails = new ErrorDetails(new Date(), "User Not Found", exception.getMessage(), 400);
+		return new ResponseEntity<Object>(errorDetails, HttpStatus.BAD_REQUEST);
+    }
+	
+	@ExceptionHandler(ExpiredJwtException.class)
+    public ResponseEntity handleExpiredJwtException(ExpiredJwtException exception) {
+		ErrorDetails errorDetails = new ErrorDetails(new Date(), "Token Expired", exception.getMessage(), 400);
 		return new ResponseEntity<Object>(errorDetails, HttpStatus.BAD_REQUEST);
     }
 	

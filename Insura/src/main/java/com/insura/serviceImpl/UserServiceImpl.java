@@ -3,6 +3,13 @@ package com.insura.serviceImpl;
 import java.util.Collections;
 import javax.transaction.Transactional;
 
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
+import org.hibernate.cfg.AnnotationConfiguration;
+import org.hibernate.cfg.Configuration;
+import org.hibernate.service.ServiceRegistry;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -154,5 +161,32 @@ public class UserServiceImpl implements UserService {
 		}
 
 	}
-
+	
+	@Override
+	public int saveUserData(User user) {
+		try {
+			Configuration con = new Configuration().configure("hiberenate.cfg.xml").addAnnotatedClass(User.class).addAnnotatedClass(Role.class);
+			ServiceRegistry reg = new StandardServiceRegistryBuilder().applySettings(con.getProperties()).build();
+			SessionFactory sf = con.buildSessionFactory(reg);
+			Session session = sf.openSession();
+			String uuid = UUIDGenerator.gernerateUid().toString();
+//			user.setId(1111);
+			user.setUuid(uuid);
+			user.setEmail(user.getEmail());
+			Role userRole = roleRepository.findByName(RoleName.ROLE_USER);
+			user.setRoles(Collections.singleton(userRole));
+			Transaction tx = session.beginTransaction();
+//			session.save(user);
+			
+			User user1 = session.get(User.class, 1);
+			System.out.println(user1);
+			tx.commit();
+			session.close();
+			sf.close();
+			return 1;
+		} catch (Exception e) {
+			return 0;
+			// TODO: handle exception
+		}
+	}
 }

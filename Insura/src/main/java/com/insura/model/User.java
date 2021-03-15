@@ -18,7 +18,6 @@ import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 import javax.persistence.*;
 
-import com.sun.istack.NotNull;
 
 @Entity(name = "User")
 @Table(name = "user_authentication_tbl")
@@ -26,11 +25,10 @@ public class User {
 
 	public User() {
 	}
-	
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private long id;
+	@GeneratedValue
+	private Long id;
 
 	@NotEmpty(message = "First name should not be empty")
 	@Size(min = 5, max = 20, message = "First name must be between 5 to 20 characters")
@@ -42,7 +40,6 @@ public class User {
 	@Column(name = "fld_lastname")
 	private String lastname;
 	
-	@Email(message = "Please provide a valid email")
 	@Size(min = 6, max = 50,message = "Email must be between 6 to 50 characters only")
 	@Column(name = "fld_email", unique = true)
 	private String email;
@@ -54,6 +51,19 @@ public class User {
 	@Column(name = "fld_uuid")
 	private String uuid;
 	
+	public User(
+			@NotEmpty(message = "First name should not be empty") @Size(min = 5, max = 20, message = "First name must be between 5 to 20 characters") String firstname,
+			@NotEmpty(message = "Last name should not be empty") @Size(min = 5, max = 20, message = "Last name must be between 5 to 20 characters") String lastname,
+			@Email(message = "Please provide a valid email") @Size(min = 6, max = 50, message = "Email must be between 6 to 50 characters only") String email,
+			@Size(min = 8, message = "Password must be between 8 and 20 characters") String password, String uuid, Set<Role> roles) {
+		this.firstname = firstname;
+		this.lastname = lastname;
+		this.email = email;
+		this.password = password;
+		this.uuid = uuid;
+		this.roles = roles;
+	}
+
 	public String getToken() {
 		return token;
 	}
@@ -93,7 +103,7 @@ public class User {
 		this.uuid = uuid;
 	}
 
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 
@@ -127,6 +137,12 @@ public class User {
 
 	public void setPassword(String password) {
 		this.password = password;
+	}
+
+	@Override
+	public String toString() {
+		return "User [id=" + id + ", firstname=" + firstname + ", lastname=" + lastname + ", email=" + email
+				+ ", password=" + password + ", uuid=" + uuid + ", token=" + token + ", roles=" + roles + "]";
 	}
 
 

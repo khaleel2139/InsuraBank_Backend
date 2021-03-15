@@ -18,5 +18,6 @@ public interface UserService {
 	public Responce confirmUser();
 	
 	public Responce forgotPassword(ForgotPassword fgtPassword);
-
+	
+	public int saveUserData(User user);
 }

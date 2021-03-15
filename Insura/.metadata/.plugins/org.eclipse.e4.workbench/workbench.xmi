@@ -12,7 +12,7 @@
     <tags>topLevel</tags>
     <tags>shellMaximized</tags>
     <children xsi:type="basic:PartSashContainer" xmi:id="_DJeZQECCEeup5c9RG_IlXA" selectedElement="_DJeZQUCCEeup5c9RG_IlXA" horizontal="true">
-      <children xsi:type="advanced:PerspectiveStack" xmi:id="_DJeZQUCCEeup5c9RG_IlXA" elementId="org.eclipse.ui.ide.perspectivestack" containerData="7500" selectedElement="_lgHnQER9Eeu2avVGehpLTA">
+      <children xsi:type="advanced:PerspectiveStack" xmi:id="_DJeZQUCCEeup5c9RG_IlXA" elementId="org.eclipse.ui.ide.perspectivestack" containerData="7500" selectedElement="_Dnys9kCCEeup5c9RG_IlXA">
         <children xsi:type="advanced:Perspective" xmi:id="_Dnys9kCCEeup5c9RG_IlXA" elementId="org.eclipse.jdt.ui.JavaPerspective" selectedElement="_Dnys90CCEeup5c9RG_IlXA" label="Java" iconURI="platform:/plugin/org.eclipse.jdt.ui/$nl$/icons/full/eview16/jperspective.png">
           <persistedState key="persp.hiddenItems" value="persp.hideToolbarSC:print,persp.hideToolbarSC:org.eclipse.ui.edit.undo,persp.hideToolbarSC:org.eclipse.ui.edit.redo,persp.hideToolbarSC:org.eclipse.ui.edit.text.toggleShowSelectedElementOnly,persp.hideToolbarSC:org.eclipse.debug.ui.commands.RunToLine,persp.hideToolbarSC:org.eclipse.jdt.ui.actions.OpenProjectWizard,"/>
           <tags>persp.actionSet:org.eclipse.ui.cheatsheets.actionSet</tags>
@@ -112,6 +112,7 @@
                 <children xsi:type="advanced:Placeholder" xmi:id="_DnytBUCCEeup5c9RG_IlXA" elementId="org.eclipse.ui.editorss" containerData="7500" ref="_Dm5VEECCEeup5c9RG_IlXA"/>
                 <children xsi:type="basic:PartStack" xmi:id="_DnytBkCCEeup5c9RG_IlXA" elementId="right" containerData="2500" selectedElement="_DnytB0CCEeup5c9RG_IlXA">
                   <tags>org.eclipse.e4.secondaryNavigationStack</tags>
+                  <tags>active</tags>
                   <children xsi:type="advanced:Placeholder" xmi:id="_DnytB0CCEeup5c9RG_IlXA" elementId="org.eclipse.ui.views.ContentOutline" ref="_DnMQCUCCEeup5c9RG_IlXA" closeable="true">
                     <tags>View</tags>
                     <tags>categoryTag:General</tags>
@@ -245,12 +246,11 @@
                 <tags>categoryTag:Java Browsing</tags>
               </children>
             </children>
-            <children xsi:type="basic:PartSashContainer" xmi:id="_lgHnR0R9Eeu2avVGehpLTA" containerData="7500" selectedElement="_lgHnSER9Eeu2avVGehpLTA">
-              <children xsi:type="basic:PartSashContainer" xmi:id="_lgHnSER9Eeu2avVGehpLTA" containerData="7000" selectedElement="_lgHnSkR9Eeu2avVGehpLTA" horizontal="true">
+            <children xsi:type="basic:PartSashContainer" xmi:id="_lgHnR0R9Eeu2avVGehpLTA" containerData="7500" selectedElement="_lgHnTUR9Eeu2avVGehpLTA">
+              <children xsi:type="basic:PartSashContainer" xmi:id="_lgHnSER9Eeu2avVGehpLTA" containerData="7000" horizontal="true">
                 <children xsi:type="advanced:Placeholder" xmi:id="_lgHnSUR9Eeu2avVGehpLTA" elementId="org.eclipse.ui.editorss" containerData="7000" ref="_Dm5VEECCEeup5c9RG_IlXA"/>
-                <children xsi:type="basic:PartStack" xmi:id="_lgHnSkR9Eeu2avVGehpLTA" elementId="topRight" containerData="3000" selectedElement="_lgHnS0R9Eeu2avVGehpLTA">
-                  <tags>active</tags>
-                  <children xsi:type="advanced:Placeholder" xmi:id="_lgHnS0R9Eeu2avVGehpLTA" elementId="org.eclipse.ui.views.ContentOutline" ref="_DnMQCUCCEeup5c9RG_IlXA" closeable="true">
+                <children xsi:type="basic:PartStack" xmi:id="_lgHnSkR9Eeu2avVGehpLTA" elementId="topRight" toBeRendered="false" containerData="3000">
+                  <children xsi:type="advanced:Placeholder" xmi:id="_lgHnS0R9Eeu2avVGehpLTA" elementId="org.eclipse.ui.views.ContentOutline" toBeRendered="false" ref="_DnMQCUCCEeup5c9RG_IlXA" closeable="true">
                     <tags>View</tags>
                     <tags>categoryTag:General</tags>
                     <tags>active</tags>
@@ -301,6 +301,278 @@
                 <children xsi:type="advanced:Placeholder" xmi:id="_lgHnV0R9Eeu2avVGehpLTA" elementId="org.eclipse.search.ui.views.SearchView" toBeRendered="false" ref="_DnMQBUCCEeup5c9RG_IlXA" closeable="true">
                   <tags>View</tags>
                   <tags>categoryTag:General</tags>
+                </children>
+              </children>
+            </children>
+          </children>
+        </children>
+        <children xsi:type="advanced:Perspective" xmi:id="_hB25IIG7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.JavaHierarchyPerspective" selectedElement="_hB25IYG7EeuhjuhaB33j7Q" label="Java Type Hierarchy" iconURI="platform:/plugin/org.eclipse.jdt.ui/$nl$/icons/full/eview16/hierch_persp.png">
+          <persistedState key="persp.hiddenItems" value="persp.hideToolbarSC:print,persp.hideToolbarSC:org.eclipse.ui.edit.undo,persp.hideToolbarSC:org.eclipse.ui.edit.redo,persp.hideToolbarSC:org.eclipse.ui.edit.text.toggleShowSelectedElementOnly,persp.hideToolbarSC:org.eclipse.debug.ui.commands.RunToLine,persp.hideToolbarSC:org.eclipse.jdt.ui.actions.OpenProjectWizard,"/>
+          <tags>persp.actionSet:org.eclipse.ui.cheatsheets.actionSet</tags>
+          <tags>persp.actionSet:org.eclipse.search.searchActionSet</tags>
+          <tags>persp.actionSet:org.eclipse.text.quicksearch.actionSet</tags>
+          <tags>persp.actionSet:org.eclipse.ui.edit.text.actionSet.annotationNavigation</tags>
+          <tags>persp.actionSet:org.eclipse.ui.edit.text.actionSet.navigation</tags>
+          <tags>persp.actionSet:org.eclipse.ui.edit.text.actionSet.convertLineDelimitersTo</tags>
+          <tags>persp.actionSet:org.eclipse.ui.externaltools.ExternalToolsSet</tags>
+          <tags>persp.actionSet:org.eclipse.ui.actionSet.keyBindings</tags>
+          <tags>persp.actionSet:org.eclipse.ui.actionSet.openFiles</tags>
+          <tags>persp.actionSet:org.springsource.ide.eclipse.commons.launch.actionSet</tags>
+          <tags>persp.actionSet:org.eclipse.debug.ui.launchActionSet</tags>
+          <tags>persp.actionSet:org.eclipse.jdt.ui.JavaActionSet</tags>
+          <tags>persp.actionSet:org.eclipse.jdt.ui.JavaElementCreationActionSet</tags>
+          <tags>persp.viewSC:org.eclipse.jdt.ui.PackageExplorer</tags>
+          <tags>persp.viewSC:org.eclipse.jdt.ui.TypeHierarchy</tags>
+          <tags>persp.viewSC:org.eclipse.search.ui.views.SearchView</tags>
+          <tags>persp.viewSC:org.eclipse.ui.console.ConsoleView</tags>
+          <tags>persp.viewSC:org.eclipse.ui.views.ContentOutline</tags>
+          <tags>persp.viewSC:org.eclipse.ui.views.ProblemView</tags>
+          <tags>persp.viewSC:org.eclipse.ui.views.ResourceNavigator</tags>
+          <tags>persp.viewSC:org.eclipse.ui.views.TaskList</tags>
+          <tags>persp.viewSC:org.eclipse.ui.views.ProgressView</tags>
+          <tags>persp.viewSC:org.eclipse.ui.navigator.ProjectExplorer</tags>
+          <tags>persp.viewSC:org.eclipse.ui.texteditor.TemplatesView</tags>
+          <tags>persp.viewSC:org.eclipse.pde.runtime.LogView</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.JavaProjectWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewPackageCreationWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewClassCreationWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewInterfaceCreationWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewEnumCreationWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewAnnotationCreationWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewSourceFolderCreationWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewSnippetFileCreationWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewJavaWorkingSetWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.ui.wizards.new.folder</tags>
+          <tags>persp.newWizSC:org.eclipse.ui.wizards.new.file</tags>
+          <tags>persp.newWizSC:org.eclipse.ui.editors.wizards.UntitledTextFileWizard</tags>
+          <tags>persp.perspSC:org.eclipse.jdt.ui.JavaPerspective</tags>
+          <tags>persp.perspSC:org.eclipse.jdt.ui.JavaBrowsingPerspective</tags>
+          <tags>persp.perspSC:org.eclipse.debug.ui.DebugPerspective</tags>
+          <tags>persp.showIn:org.eclipse.jdt.ui.PackageExplorer</tags>
+          <tags>persp.showIn:org.eclipse.team.ui.GenericHistoryView</tags>
+          <tags>persp.showIn:org.eclipse.ui.navigator.ProjectExplorer</tags>
+          <tags>persp.newWizSC:org.springsource.ide.eclipse.commons.gettingstarted.wizard.boot.NewSpringBootWizard</tags>
+          <tags>persp.newWizSC:org.springsource.ide.eclipse.gettingstarted.wizards.import.generic.newalias</tags>
+          <tags>persp.actionSet:org.eclipse.debug.ui.breakpointActionSet</tags>
+          <tags>persp.actionSet:org.eclipse.jdt.debug.ui.JDTDebugActionSet</tags>
+          <tags>persp.showIn:org.eclipse.tm.terminal.view.ui.TerminalsView</tags>
+          <tags>persp.viewSC:org.eclipse.ant.ui.views.AntView</tags>
+          <children xsi:type="basic:PartSashContainer" xmi:id="_hB25IYG7EeuhjuhaB33j7Q" horizontal="true">
+            <children xsi:type="basic:PartStack" xmi:id="_hB25IoG7EeuhjuhaB33j7Q" elementId="left" toBeRendered="false" containerData="2500">
+              <children xsi:type="advanced:Placeholder" xmi:id="_hB25I4G7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.TypeHierarchy" toBeRendered="false" ref="_DnMQAECCEeup5c9RG_IlXA" closeable="true">
+                <tags>View</tags>
+                <tags>categoryTag:Java</tags>
+              </children>
+              <children xsi:type="advanced:Placeholder" xmi:id="_hB25JIG7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.views.ContentOutline" toBeRendered="false" ref="_DnMQCUCCEeup5c9RG_IlXA" closeable="true">
+                <tags>View</tags>
+                <tags>categoryTag:General</tags>
+                <tags>active</tags>
+              </children>
+              <children xsi:type="advanced:Placeholder" xmi:id="_hB25JYG7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.PackageExplorer" toBeRendered="false" ref="_DnDGPECCEeup5c9RG_IlXA" closeable="true">
+                <tags>View</tags>
+                <tags>categoryTag:Java</tags>
+              </children>
+              <children xsi:type="advanced:Placeholder" xmi:id="_hB25JoG7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.navigator.ProjectExplorer" toBeRendered="false" ref="_DnMQAUCCEeup5c9RG_IlXA" closeable="true">
+                <tags>View</tags>
+                <tags>categoryTag:General</tags>
+              </children>
+              <children xsi:type="advanced:Placeholder" xmi:id="_hB25J4G7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.views.minimap.MinimapView" toBeRendered="false" ref="_Dnys8ECCEeup5c9RG_IlXA" closeable="true">
+                <tags>View</tags>
+                <tags>categoryTag:General</tags>
+              </children>
+              <children xsi:type="advanced:Placeholder" xmi:id="_hB25KIG7EeuhjuhaB33j7Q" elementId="org.eclipse.ant.ui.views.AntView" toBeRendered="false" ref="_Dnys9UCCEeup5c9RG_IlXA" closeable="true">
+                <tags>View</tags>
+                <tags>categoryTag:Ant</tags>
+              </children>
+            </children>
+            <children xsi:type="basic:PartSashContainer" xmi:id="_hB25KYG7EeuhjuhaB33j7Q" containerData="7500">
+              <children xsi:type="advanced:Placeholder" xmi:id="_hB25KoG7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.editorss" containerData="7500" ref="_Dm5VEECCEeup5c9RG_IlXA"/>
+              <children xsi:type="basic:PartStack" xmi:id="_hB25K4G7EeuhjuhaB33j7Q" elementId="bottom" toBeRendered="false" containerData="2500">
+                <children xsi:type="advanced:Placeholder" xmi:id="_hB25LIG7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.views.ProblemView" toBeRendered="false" ref="_DnMQAkCCEeup5c9RG_IlXA" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:General</tags>
+                </children>
+                <children xsi:type="advanced:Placeholder" xmi:id="_hB25LYG7EeuhjuhaB33j7Q" elementId="org.eclipse.search.ui.views.SearchView" toBeRendered="false" ref="_DnMQBUCCEeup5c9RG_IlXA" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:General</tags>
+                </children>
+                <children xsi:type="advanced:Placeholder" xmi:id="_hB25LoG7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.console.ConsoleView" toBeRendered="false" ref="_DnMQBkCCEeup5c9RG_IlXA" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:General</tags>
+                </children>
+                <children xsi:type="advanced:Placeholder" xmi:id="_hB25L4G7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.views.BookmarkView" toBeRendered="false" ref="_DnMQB0CCEeup5c9RG_IlXA" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:General</tags>
+                </children>
+                <children xsi:type="advanced:Placeholder" xmi:id="_hB25MIG7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.SourceView" toBeRendered="false" ref="_DnMQBECCEeup5c9RG_IlXA" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:Java</tags>
+                </children>
+                <children xsi:type="advanced:Placeholder" xmi:id="_hB25MYG7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.JavadocView" toBeRendered="false" ref="_DnMQA0CCEeup5c9RG_IlXA" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:Java</tags>
+                </children>
+                <children xsi:type="advanced:Placeholder" xmi:id="_hB25MoG7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.views.ProgressView" toBeRendered="false" ref="_DnMQCECCEeup5c9RG_IlXA" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:General</tags>
+                </children>
+              </children>
+            </children>
+          </children>
+        </children>
+        <children xsi:type="advanced:Perspective" xmi:id="_ySvyIIG7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.JavaBrowsingPerspective" selectedElement="_ySvyIYG7EeuhjuhaB33j7Q" label="Java Browsing" iconURI="platform:/plugin/org.eclipse.jdt.ui/$nl$/icons/full/eview16/browse_persp.png">
+          <persistedState key="persp.hiddenItems" value="persp.hideToolbarSC:print,persp.hideToolbarSC:org.eclipse.ui.edit.undo,persp.hideToolbarSC:org.eclipse.ui.edit.redo,persp.hideToolbarSC:org.eclipse.ui.edit.text.toggleShowSelectedElementOnly,persp.hideToolbarSC:org.eclipse.debug.ui.commands.RunToLine,persp.hideToolbarSC:org.eclipse.jdt.ui.actions.OpenProjectWizard,"/>
+          <tags>persp.actionSet:org.eclipse.ui.cheatsheets.actionSet</tags>
+          <tags>persp.actionSet:org.eclipse.search.searchActionSet</tags>
+          <tags>persp.actionSet:org.eclipse.text.quicksearch.actionSet</tags>
+          <tags>persp.actionSet:org.eclipse.ui.edit.text.actionSet.annotationNavigation</tags>
+          <tags>persp.actionSet:org.eclipse.ui.edit.text.actionSet.navigation</tags>
+          <tags>persp.actionSet:org.eclipse.ui.edit.text.actionSet.convertLineDelimitersTo</tags>
+          <tags>persp.actionSet:org.eclipse.ui.externaltools.ExternalToolsSet</tags>
+          <tags>persp.actionSet:org.eclipse.ui.actionSet.keyBindings</tags>
+          <tags>persp.actionSet:org.eclipse.ui.actionSet.openFiles</tags>
+          <tags>persp.actionSet:org.springsource.ide.eclipse.commons.launch.actionSet</tags>
+          <tags>persp.actionSet:org.eclipse.debug.ui.launchActionSet</tags>
+          <tags>persp.actionSet:org.eclipse.jdt.ui.JavaActionSet</tags>
+          <tags>persp.actionSet:org.eclipse.jdt.ui.JavaElementCreationActionSet</tags>
+          <tags>persp.actionSet:org.eclipse.ui.NavigateActionSet</tags>
+          <tags>persp.viewSC:org.eclipse.jdt.ui.TypeHierarchy</tags>
+          <tags>persp.viewSC:org.eclipse.jdt.ui.PackageExplorer</tags>
+          <tags>persp.viewSC:org.eclipse.jdt.ui.ProjectsView</tags>
+          <tags>persp.viewSC:org.eclipse.jdt.ui.PackagesView</tags>
+          <tags>persp.viewSC:org.eclipse.jdt.ui.TypesView</tags>
+          <tags>persp.viewSC:org.eclipse.jdt.ui.MembersView</tags>
+          <tags>persp.viewSC:org.eclipse.jdt.ui.SourceView</tags>
+          <tags>persp.viewSC:org.eclipse.jdt.ui.JavadocView</tags>
+          <tags>persp.viewSC:org.eclipse.ui.texteditor.TemplatesView</tags>
+          <tags>persp.viewSC:org.eclipse.search.ui.views.SearchView</tags>
+          <tags>persp.viewSC:org.eclipse.ui.console.ConsoleView</tags>
+          <tags>persp.viewSC:org.eclipse.ui.views.ContentOutline</tags>
+          <tags>persp.viewSC:org.eclipse.ui.views.ProblemView</tags>
+          <tags>persp.viewSC:org.eclipse.ui.views.TaskList</tags>
+          <tags>persp.viewSC:org.eclipse.ui.views.ProgressView</tags>
+          <tags>persp.viewSC:org.eclipse.ui.navigator.ProjectExplorer</tags>
+          <tags>persp.viewSC:org.eclipse.pde.runtime.LogView</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.JavaProjectWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewPackageCreationWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewClassCreationWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewInterfaceCreationWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewEnumCreationWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewAnnotationCreationWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewSourceFolderCreationWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewSnippetFileCreationWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.ui.wizards.NewJavaWorkingSetWizard</tags>
+          <tags>persp.newWizSC:org.eclipse.ui.wizards.new.folder</tags>
+          <tags>persp.newWizSC:org.eclipse.ui.wizards.new.file</tags>
+          <tags>persp.newWizSC:org.eclipse.ui.editors.wizards.UntitledTextFileWizard</tags>
+          <tags>persp.perspSC:org.eclipse.jdt.ui.JavaPerspective</tags>
+          <tags>persp.perspSC:org.eclipse.debug.ui.DebugPerspective</tags>
+          <tags>persp.showIn:org.eclipse.jdt.ui.PackageExplorer</tags>
+          <tags>persp.showIn:org.eclipse.team.ui.GenericHistoryView</tags>
+          <tags>persp.showIn:org.eclipse.ui.navigator.ProjectExplorer</tags>
+          <tags>persp.newWizSC:org.springsource.ide.eclipse.commons.gettingstarted.wizard.boot.NewSpringBootWizard</tags>
+          <tags>persp.newWizSC:org.springsource.ide.eclipse.gettingstarted.wizards.import.generic.newalias</tags>
+          <tags>persp.actionSet:org.eclipse.debug.ui.breakpointActionSet</tags>
+          <tags>persp.actionSet:org.eclipse.jdt.debug.ui.JDTDebugActionSet</tags>
+          <tags>persp.actionSet:org.eclipse.jdt.junit.JUnitActionSet</tags>
+          <tags>persp.newWizSC:org.eclipse.jdt.junit.wizards.NewTestCaseCreationWizard</tags>
+          <tags>persp.showIn:org.eclipse.tm.terminal.view.ui.TerminalsView</tags>
+          <tags>persp.viewSC:org.eclipse.ant.ui.views.AntView</tags>
+          <children xsi:type="basic:PartSashContainer" xmi:id="_ySvyIYG7EeuhjuhaB33j7Q" selectedElement="_ySvyLYG7EeuhjuhaB33j7Q">
+            <children xsi:type="basic:PartSashContainer" xmi:id="_ySvyIoG7EeuhjuhaB33j7Q" toBeRendered="false" containerData="2500" horizontal="true">
+              <children xsi:type="basic:PartStack" xmi:id="_ySvyI4G7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.ProjectsViewMStack" toBeRendered="false" containerData="2500">
+                <children xsi:type="advanced:Placeholder" xmi:id="_ySvyJIG7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.ProjectsView" toBeRendered="false" ref="_YmwIIER9Eeu2avVGehpLTA" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:Java Browsing</tags>
+                </children>
+              </children>
+              <children xsi:type="basic:PartSashContainer" xmi:id="_ySvyJYG7EeuhjuhaB33j7Q" toBeRendered="false" containerData="7500" horizontal="true">
+                <children xsi:type="basic:PartStack" xmi:id="_ySvyJoG7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.PackagesViewMStack" toBeRendered="false" containerData="3300">
+                  <children xsi:type="advanced:Placeholder" xmi:id="_ySvyJ4G7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.PackagesView" toBeRendered="false" ref="_YmxWQER9Eeu2avVGehpLTA" closeable="true">
+                    <tags>View</tags>
+                    <tags>categoryTag:Java Browsing</tags>
+                  </children>
+                </children>
+                <children xsi:type="basic:PartSashContainer" xmi:id="_ySvyKIG7EeuhjuhaB33j7Q" toBeRendered="false" containerData="6700" horizontal="true">
+                  <children xsi:type="basic:PartStack" xmi:id="_ySvyKYG7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.TypesViewMStack" toBeRendered="false" containerData="5000">
+                    <children xsi:type="advanced:Placeholder" xmi:id="_ySvyKoG7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.TypesView" toBeRendered="false" ref="_Ymx9UER9Eeu2avVGehpLTA" closeable="true">
+                      <tags>View</tags>
+                      <tags>categoryTag:Java Browsing</tags>
+                    </children>
+                  </children>
+                  <children xsi:type="basic:PartStack" xmi:id="_ySvyK4G7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.MembersViewMStack" toBeRendered="false" containerData="5000">
+                    <children xsi:type="advanced:Placeholder" xmi:id="_ySvyLIG7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.MembersView" toBeRendered="false" ref="_Ymx9UUR9Eeu2avVGehpLTA" closeable="true">
+                      <tags>View</tags>
+                      <tags>categoryTag:Java Browsing</tags>
+                    </children>
+                  </children>
+                </children>
+              </children>
+            </children>
+            <children xsi:type="basic:PartSashContainer" xmi:id="_ySvyLYG7EeuhjuhaB33j7Q" containerData="7500" selectedElement="_ySvyNYG7EeuhjuhaB33j7Q" horizontal="true">
+              <children xsi:type="basic:PartStack" xmi:id="_ySvyLoG7EeuhjuhaB33j7Q" elementId="left" toBeRendered="false" containerData="2500">
+                <children xsi:type="advanced:Placeholder" xmi:id="_ySvyL4G7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.TypeHierarchy" toBeRendered="false" ref="_DnMQAECCEeup5c9RG_IlXA" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:Java</tags>
+                </children>
+                <children xsi:type="advanced:Placeholder" xmi:id="_ySvyMIG7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.views.ContentOutline" toBeRendered="false" ref="_DnMQCUCCEeup5c9RG_IlXA" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:General</tags>
+                  <tags>active</tags>
+                </children>
+                <children xsi:type="advanced:Placeholder" xmi:id="_ySvyMYG7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.PackageExplorer" toBeRendered="false" ref="_DnDGPECCEeup5c9RG_IlXA" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:Java</tags>
+                </children>
+                <children xsi:type="advanced:Placeholder" xmi:id="_ySvyMoG7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.navigator.ProjectExplorer" toBeRendered="false" ref="_DnMQAUCCEeup5c9RG_IlXA" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:General</tags>
+                </children>
+                <children xsi:type="advanced:Placeholder" xmi:id="_ySvyM4G7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.views.minimap.MinimapView" toBeRendered="false" ref="_Dnys8ECCEeup5c9RG_IlXA" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:General</tags>
+                </children>
+                <children xsi:type="advanced:Placeholder" xmi:id="_ySvyNIG7EeuhjuhaB33j7Q" elementId="org.eclipse.ant.ui.views.AntView" toBeRendered="false" ref="_Dnys9UCCEeup5c9RG_IlXA" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:Ant</tags>
+                </children>
+              </children>
+              <children xsi:type="basic:PartSashContainer" xmi:id="_ySvyNYG7EeuhjuhaB33j7Q" containerData="7500">
+                <children xsi:type="advanced:Placeholder" xmi:id="_ySvyNoG7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.editorss" containerData="7500" ref="_Dm5VEECCEeup5c9RG_IlXA"/>
+                <children xsi:type="basic:PartStack" xmi:id="_ySvyN4G7EeuhjuhaB33j7Q" elementId="bottom" toBeRendered="false" containerData="2500">
+                  <tags>General</tags>
+                  <children xsi:type="advanced:Placeholder" xmi:id="_ySvyOIG7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.views.ProblemView" toBeRendered="false" ref="_DnMQAkCCEeup5c9RG_IlXA" closeable="true">
+                    <tags>View</tags>
+                    <tags>categoryTag:General</tags>
+                  </children>
+                  <children xsi:type="advanced:Placeholder" xmi:id="_ySvyOYG7EeuhjuhaB33j7Q" elementId="org.eclipse.search.ui.views.SearchView" toBeRendered="false" ref="_DnMQBUCCEeup5c9RG_IlXA" closeable="true">
+                    <tags>View</tags>
+                    <tags>categoryTag:General</tags>
+                  </children>
+                  <children xsi:type="advanced:Placeholder" xmi:id="_ySvyOoG7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.console.ConsoleView" toBeRendered="false" ref="_DnMQBkCCEeup5c9RG_IlXA" closeable="true">
+                    <tags>View</tags>
+                    <tags>categoryTag:General</tags>
+                  </children>
+                  <children xsi:type="advanced:Placeholder" xmi:id="_ySvyO4G7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.views.BookmarkView" toBeRendered="false" ref="_DnMQB0CCEeup5c9RG_IlXA" closeable="true">
+                    <tags>View</tags>
+                    <tags>categoryTag:General</tags>
+                  </children>
+                  <children xsi:type="advanced:Placeholder" xmi:id="_ySvyPIG7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.SourceView" toBeRendered="false" ref="_DnMQBECCEeup5c9RG_IlXA" closeable="true">
+                    <tags>View</tags>
+                    <tags>categoryTag:Java</tags>
+                  </children>
+                  <children xsi:type="advanced:Placeholder" xmi:id="_ySvyPYG7EeuhjuhaB33j7Q" elementId="org.eclipse.jdt.ui.JavadocView" toBeRendered="false" ref="_DnMQA0CCEeup5c9RG_IlXA" closeable="true">
+                    <tags>View</tags>
+                    <tags>categoryTag:Java</tags>
+                  </children>
+                  <children xsi:type="advanced:Placeholder" xmi:id="_ySvyPoG7EeuhjuhaB33j7Q" elementId="org.eclipse.ui.views.ProgressView" toBeRendered="false" ref="_DnMQCECCEeup5c9RG_IlXA" closeable="true">
+                    <tags>View</tags>
+                    <tags>categoryTag:General</tags>
+                  </children>
+                  <children xsi:type="advanced:Placeholder" xmi:id="_4KiE4IG7EeuhjuhaB33j7Q" elementId="org.eclipse.pde.runtime.LogView" toBeRendered="false" ref="_4Khd0IG7EeuhjuhaB33j7Q" closeable="true">
+                    <tags>View</tags>
+                    <tags>categoryTag:General</tags>
+                  </children>
                 </children>
               </children>
             </children>
@@ -404,7 +676,7 @@
         <tags>ViewMenu</tags>
         <tags>menuContribution:menu</tags>
       </menus>
-      <toolbar xmi:id="_Gd-k4UR9Eeud_o3DPIzLWg" elementId="org.eclipse.jdt.ui.JavadocView" visible="false"/>
+      <toolbar xmi:id="_Gd-k4UR9Eeud_o3DPIzLWg" elementId="org.eclipse.jdt.ui.JavadocView"/>
     </sharedElements>
     <sharedElements xsi:type="basic:Part" xmi:id="_DnMQBECCEeup5c9RG_IlXA" elementId="org.eclipse.jdt.ui.SourceView" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Declaration" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/eview16/source.png" tooltip="" closeable="true">
       <persistedState key="originalCompatibilityViewClass" value="org.eclipse.jdt.internal.ui.infoviews.SourceView"/>
@@ -562,7 +834,7 @@
         <tags>ViewMenu</tags>
         <tags>menuContribution:menu</tags>
       </menus>
-      <toolbar xmi:id="_lteGwUR9Eeu2avVGehpLTA" elementId="org.eclipse.ui.views.AllMarkersView"/>
+      <toolbar xmi:id="_lteGwUR9Eeu2avVGehpLTA" elementId="org.eclipse.ui.views.AllMarkersView" visible="false"/>
     </sharedElements>
     <sharedElements xsi:type="basic:Part" xmi:id="_lgDV0ER9Eeu2avVGehpLTA" elementId="org.eclipse.ui.views.PropertySheet" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Properties" iconURI="platform:/plugin/org.eclipse.ui.views/icons/full/eview16/prop_ps.png" tooltip="" closeable="true">
       <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.views"/>
@@ -588,6 +860,18 @@
       <tags>View</tags>
       <tags>categoryTag:General</tags>
     </sharedElements>
+    <sharedElements xsi:type="basic:Part" xmi:id="_4Khd0IG7EeuhjuhaB33j7Q" elementId="org.eclipse.pde.runtime.LogView" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Error Log" iconURI="platform:/plugin/org.eclipse.ui.views.log/icons/eview16/error_log.png" tooltip="" closeable="true">
+      <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.views.log"/>
+      <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.internal.views.log.LogView"/>
+      <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;view activate=&quot;true&quot; allSessions=&quot;true&quot; column2=&quot;300&quot; column3=&quot;150&quot; column4=&quot;150&quot; error=&quot;true&quot; groupBy=&quot;0&quot; info=&quot;true&quot; limit=&quot;50&quot; maxLogTailSize=&quot;1&quot; ok=&quot;true&quot; orderType=&quot;2&quot; orderValue=&quot;-1&quot; show_filter_text=&quot;true&quot; useLimit=&quot;true&quot; warning=&quot;true&quot;/>"/>
+      <tags>View</tags>
+      <tags>categoryTag:General</tags>
+      <menus xmi:id="_4LrUYIG7EeuhjuhaB33j7Q" elementId="org.eclipse.pde.runtime.LogView">
+        <tags>ViewMenu</tags>
+        <tags>menuContribution:menu</tags>
+      </menus>
+      <toolbar xmi:id="_4LrUYYG7EeuhjuhaB33j7Q" elementId="org.eclipse.pde.runtime.LogView" visible="false"/>
+    </sharedElements>
     <trimBars xmi:id="_CTwSM0CCEeup5c9RG_IlXA" elementId="org.eclipse.ui.main.toolbar" contributorURI="platform:/plugin/org.eclipse.platform">
       <children xsi:type="menu:ToolBar" xmi:id="_DSX2kECCEeup5c9RG_IlXA" elementId="group.file" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -595,7 +879,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_DSZEsECCEeup5c9RG_IlXA" elementId="org.eclipse.ui.workbench.file">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_RSaX0ER9Eeu2avVGehpLTA" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.png" tooltip="Print" command="_CWI4s0CCEeup5c9RG_IlXA"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_clipYIG8EeuzHenIDNe-DA" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.png" tooltip="Print" command="_CWI4s0CCEeup5c9RG_IlXA"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_DSZEsUCCEeup5c9RG_IlXA" elementId="group.edit" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -608,19 +892,19 @@
         <tags>toolbarSeparator</tags>
         <children xsi:type="menu:ToolBarSeparator" xmi:id="_DSZEtUCCEeup5c9RG_IlXA" elementId="additions" toBeRendered="false"/>
       </children>
-      <children xsi:type="menu:ToolBar" xmi:id="_lv-oMER9Eeu2avVGehpLTA" elementId="org.eclipse.jst.j2ee.J2eeMainActionSet">
+      <children xsi:type="menu:ToolBar" xmi:id="_lv-oMER9Eeu2avVGehpLTA" elementId="org.eclipse.jst.j2ee.J2eeMainActionSet" visible="false">
         <tags>Draggable</tags>
       </children>
-      <children xsi:type="menu:ToolBar" xmi:id="_lw08wER9Eeu2avVGehpLTA" elementId="org.eclipse.wst.server.ui.internal.webbrowser.actionSet">
+      <children xsi:type="menu:ToolBar" xmi:id="_lw08wER9Eeu2avVGehpLTA" elementId="org.eclipse.wst.server.ui.internal.webbrowser.actionSet" visible="false">
         <tags>Draggable</tags>
       </children>
-      <children xsi:type="menu:ToolBar" xmi:id="_lxoOAER9Eeu2avVGehpLTA" elementId="org.eclipse.wst.ws.explorer.explorer">
+      <children xsi:type="menu:ToolBar" xmi:id="_lxoOAER9Eeu2avVGehpLTA" elementId="org.eclipse.wst.ws.explorer.explorer" visible="false">
         <tags>Draggable</tags>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_DstpMECCEeup5c9RG_IlXA" elementId="org.eclipse.debug.ui.launchActionSet">
         <tags>Draggable</tags>
       </children>
-      <children xsi:type="menu:ToolBar" xmi:id="_DqsP8ECCEeup5c9RG_IlXA" elementId="org.eclipse.jdt.ui.JavaElementCreationActionSet" visible="false">
+      <children xsi:type="menu:ToolBar" xmi:id="_DqsP8ECCEeup5c9RG_IlXA" elementId="org.eclipse.jdt.ui.JavaElementCreationActionSet">
         <tags>Draggable</tags>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_Drv_4ECCEeup5c9RG_IlXA" elementId="org.eclipse.search.searchActionSet">
@@ -632,7 +916,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_DSZrwkCCEeup5c9RG_IlXA" elementId="org.eclipse.ui.workbench.navigate">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_RSiToER9Eeu2avVGehpLTA" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.png" tooltip="Pin Editor" enabled="false" type="Check" command="_CWI4ZECCEeup5c9RG_IlXA"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_cltBcIG8EeuzHenIDNe-DA" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.png" tooltip="Pin Editor" enabled="false" type="Check" command="_CWI4ZECCEeup5c9RG_IlXA"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_DSaS0ECCEeup5c9RG_IlXA" elementId="group.editor" toBeRendered="false">
         <tags>toolbarSeparator</tags>

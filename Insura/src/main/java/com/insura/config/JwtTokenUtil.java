@@ -23,7 +23,7 @@ import io.jsonwebtoken.UnsupportedJwtException;
 @Component
 public class JwtTokenUtil implements Serializable {
 
-	public static final long JWT_Token_Validity = 5 * 60 * 60;
+	public static final long JWT_Token_Validity = 10 * 60 * 60 * 60 * 60 * 1000;
 
 	private final String secret = "Insura";
 
@@ -77,47 +77,40 @@ public class JwtTokenUtil implements Serializable {
 
 	@Value("${app.jwtExpirationInMs}")
 	private int jwtExpirationInMs;
-	
+
 	public String generateToken(Authentication authentication) {
 
-        UserPrinciple userPrinciple = (UserPrinciple) authentication.getPrincipal();
+		UserPrinciple userPrinciple = (UserPrinciple) authentication.getPrincipal();
 
-        Date now = new Date();
-        Date expiryDate = new Date(now.getTime() + jwtExpirationInMs);
+		Date now = new Date();
+		Date expiryDate = new Date(now.getTime() + jwtExpirationInMs);
 
-        return Jwts.builder()
-                .setSubject(Long.toString(userPrinciple.getId()))
-                .setIssuedAt(new Date())
-                .setExpiration(expiryDate)
-                .signWith(SignatureAlgorithm.HS512, jwtSecret)
-                .compact();
-    }
+		return Jwts.builder().setSubject(Long.toString(userPrinciple.getId())).setIssuedAt(new Date())
+				.setExpiration(expiryDate).signWith(SignatureAlgorithm.HS512, jwtSecret).compact();
+	}
 
-    public Long getUserIdFromJWT(String token) {
-        Claims claims = Jwts.parser()
-                .setSigningKey(jwtSecret)
-                .parseClaimsJws(token)
-                .getBody();
+	public Long getUserIdFromJWT(String token) {
+		Claims claims = Jwts.parser().setSigningKey(jwtSecret).parseClaimsJws(token).getBody();
 
-        return Long.parseLong(claims.getSubject());
-    }
+		return Long.parseLong(claims.getSubject());
+	}
 
-    public boolean validateToken(String authToken) {
-        try {
-            Jwts.parser().setSigningKey(jwtSecret).parseClaimsJws(authToken);
-            return true;
-        } catch (SignatureException ex) {
-            System.out.println("Invalid JWT signature");
-        } catch (MalformedJwtException ex) {
-            System.out.println("Invalid JWT token");
-        } catch (ExpiredJwtException ex) {
-            System.out.println("Expired JWT token");
-        } catch (UnsupportedJwtException ex) {
-            System.out.println("Unsupported JWT token");
-        } catch (IllegalArgumentException ex) {
-            System.out.println("JWT claims string is empty.");
-        }
-        return false;
-    }
+	public boolean validateToken(String authToken) throws Exception {
+		try {
+			Jwts.parser().setSigningKey(jwtSecret).parseClaimsJws(authToken);
+			return true;
+		} catch (SignatureException ex) {
+			System.out.println("Invalid JWT signature");
+		} catch (MalformedJwtException ex) {
+			System.out.println("Invalid JWT token");
+		} catch (ExpiredJwtException ex) {
+			System.out.println("Expired JWT token");
+		} catch (UnsupportedJwtException ex) {
+			System.out.println("Unsupported JWT token");
+		} catch (IllegalArgumentException ex) {
+			System.out.println("JWT claims string is empty.");
+		}
+		return false;
+	}
 
 }

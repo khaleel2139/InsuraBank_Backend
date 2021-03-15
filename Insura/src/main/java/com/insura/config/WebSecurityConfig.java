@@ -51,7 +51,11 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 		.exceptionHandling()
 		.authenticationEntryPoint(jwtAuthenticationEntryPoint)
 		.and()
-		.authorizeRequests().antMatchers("/api/auth/**").permitAll().anyRequest()
+		.authorizeRequests().antMatchers("/api/auth/**","/v2/api-docs","/swagger-ui.html",
+				"/configuration/ui",
+                "/swagger-resources/**",
+                "/configuration/security",
+                "/webjars/**").permitAll().anyRequest()
 				.authenticated().and()
 				.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
 
